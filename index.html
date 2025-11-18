@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Lumera Bankası - Personel Yönetim Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+     <!-- LOGIN EKRANI -->
+    <div id="loginScreen" class="login-wrapper">
+        <div class="login-card">
+            <h2>Lumera Bankası Giriş</h2>
+            <p>Personel yönetim paneline erişmek için kullanıcı adı ve şifre giriniz.</p>
+
+            <form id="loginForm">
+                <div class="login-field">
+                    <label for="username">Kullanıcı Adı</label>
+                    <input type="text" id="username" placeholder="elif" required>
+                </div>
+                <div class="login-field">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" placeholder="1234" required>
+                </div>
+
+                <div id="loginError" class="login-error">
+                    Kullanıcı adı veya şifre hatalı.
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-top:10px; width:100%;">
+                    Giriş Yap
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TÜM UYGULAMA (LOGIN'DEN SONRA AÇILAN KISIM) -->
+    <div id="appWrapper" class="hidden">
+
+        <!-- ÜST BAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="burger-btn">☰</button>
+                <div class="logo-circle">L</div>
+                <div>
+                    <h1>Lumera Araştırma</h1>
+                    <span class="topbar-subtitle">Personel & Performans Yönetim Sistemi</span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <span class="role-label">Elif Çikkan</span>
+                <span class="online-dot"></span>
+            </div>
+        </header>
+
+        <main class="layout">
+            <!-- SOL MENÜ -->
+            <aside class="sidebar">
+                <div class="profile-box">
+                    <div class="profile-avatar">L</div>
+                    <div class="profile-info">
+                        <div class="profile-name">Elif Çikkan</div>
+                        <div class="profile-role">Yönetici</div>
+                    </div>
+                    <span class="online-dot"></span>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="sidebar-section">
+                        <div class="sidebar-section-title">Kullanıcı</div>
+                        <button class="menu-item nav-btn active" data-target="profile">
+                            <span>👤</span> Profil
+                        </button>
+                        <button class="menu-item nav-btn" data-target="password">
+                            <span>🔑</span> Şifre Güncelle
+                        </button>
+                        <button class="menu-item nav-btn" data-target="system-settings">
+                            <span>⚙️</span> Sistem Ayarları
+                        </button>
+                        <button class="menu-item nav-btn" data-target="logout">
+                            <span>🚪</span> Güvenli Çıkış
+                        </button>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <div class="sidebar-section-title">Takip & Analiz</div>
+                        <button class="menu-item nav-btn" data-target="employee-list">
+                            <span>👥</span> Personel Listesi
+                        </button>
+                        <button class="menu-item nav-btn" data-target="reports">
+                            <span>📊</span> Performans Raporu
+                        </button>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <div class="sidebar-section-title">Diğer Modüller</div>
+                        <button class="menu-item nav-btn" data-target="projects">
+                            <span>📁</span> Projeler
+                        </button>
+                        <button class="menu-item nav-btn" data-target="operations">
+                            <span>💼</span> Operasyonlar
+                        </button>
+                        <button class="menu-item nav-btn" data-target="attendance">
+                            <span>🕒</span> Giriş Çıkış Takip
+                        </button>
+                        <button class="menu-item nav-btn" data-target="expenses">
+                            <span>💰</span> Masraflar
+                        </button>
+                        <button class="menu-item nav-btn" data-target="messages">
+                            <span>✉️</span> Mesajlar
+                        </button>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- ANA İÇERİK + SAĞ PANEL -->
+            <section class="content">
+                <div class="content-inner">
+                    <!-- ORTA BÖLÜM -->
+                    <div class="main-center">
+
+                        <!-- ANASAYFA -->
+                        <div id="dashboard" class="panel">
+                            <h2>Anasayfa</h2>
+                            <p class="muted">
+                                Bu ekran, şube yöneticisinin gün içinde sık kullandığı özet bilgileri görmek için hazırlanmış genel panodur.
+                                Üstteki kartlardan toplam personel, toplam kazanç ve anket oranları takip edilebilir.
+                            </p>
+                        </div>
+
+                        <!-- PROFİL (BAŞLANGIÇTA AÇIK PANEL) -->
+                        <div id="profile" class="panel active">
+                            <h2>Profil</h2>
+
+                            <!-- Özet kartları burada gösteriyorsun -->
+                            <div class="summary-cards">
+                                <div class="card">
+                                    <h3>Toplam Personel</h3>
+                                    <p id="summaryTotalEmployees">-</p>
+                                </div>
+                                <div class="card">
+                                    <h3>Bugünkü Toplam Kazanç (₺)</h3>
+                                    <p id="summaryTotalRevenue">-</p>
+                                </div>
+                                <div class="card">
+                                    <h3>Toplam Görüşme Süresi (dk)</h3>
+                                    <p id="summaryTotalCallMinutes">-</p>
+                                </div>
+                                <div class="card">
+                                    <h3>Anket Tamamlama Oranı</h3>
+                                    <p id="summarySurveyRate">-</p>
+                                </div>
+                            </div>
+
+                            <div class="detail-card">
+                                <div class="detail-grid">
+                                    <div>
+                                        <strong>Ad Soyad:</strong> Elif Çıkkan
+                                    </div>
+                                    <div>
+                                        <strong>Kullanıcı Adı:</strong> Elif
+                                    </div>
+                                    <div>
+                                        <strong>Yetki:</strong> Yönetici
+                                    </div>
+                                    <div>
+                                        <strong>Bağlı Olduğu Kurum:</strong> Lumera Bankası
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ŞİFRE GÜNCELLE -->
+                        <div id="password" class="panel">
+                            <h2>Şifre Güncelle</h2>
+                            <div class="form">
+                                <div class="form-grid">
+                                    <div class="form-field">
+                                        <label>Mevcut Şifre</label>
+                                        <input type="password" placeholder="********">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Yeni Şifre</label>
+                                        <input type="password" placeholder="********">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Yeni Şifre (Tekrar)</label>
+                                        <input type="password" placeholder="********">
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-primary">Şifreyi Güncelle</button>
+                            </div>
+                        </div>
+
+                        <!-- SİSTEM AYARLARI -->
+                        <div id="system-settings" class="panel">
+                            <h2>Sistem Ayarları</h2>
+                            <div class="detail-card">
+                                <p class="muted small">
+                                    Burada saat dilimi, para birimi, tarih formatı gibi genel ayarlar yönetilebilir.
+                                </p>
+                                <ul id="detailTasks">
+                                    <li>Çalışma saatleri aralığı</li>
+                                    <li>Varsayılan şube seçimi</li>
+                                    <li>Performans raporu görünüm ayarları</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- GÜVENLİ ÇIKIŞ -->
+                        <div id="logout" class="panel">
+                            <h2>Güvenli Çıkış</h2>
+                            <div class="detail-card">
+                                <p class="muted">
+                                    Gerçek sistemde bu buton kullanıcı oturumunu kapatır ve giriş ekranına yönlendirir.
+                                    Demo amaçlı olarak sadece bilgi ekranı gösterilmektedir.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- PROJELER -->
+                        <div id="projects" class="panel">
+                            <h2>Projeler</h2>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Kod</th>
+                                            <th>Proje Adı</th>
+                                            <th>Hedef</th>
+                                            <th>Birim Fiyat</th>
+                                            <th>Oluşturma Tarihi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>LMR2025_01</td>
+                                            <td>Lumera Bireysel Kredi Memnuniyet</td>
+                                            <td>350 Anket</td>
+                                            <td>25 ₺</td>
+                                            <td>01.11.2025</td>
+                                        </tr>
+                                        <tr>
+                                            <td>LMR2025_02</td>
+                                            <td>Çağrı Merkezi Kalite Ölçümü</td>
+                                            <td>200 Anket</td>
+                                            <td>18 ₺</td>
+                                            <td>05.11.2025</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- OPERASYONLAR -->
+                        <div id="operations" class="panel">
+                            <h2>Operasyonlar</h2>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Kod</th>
+                                            <th>Ad</th>
+                                            <th>Oluşturma Tarihi</th>
+                                            <th>Güncelleme Tarihi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>ANKARA_MERKEZ</td>
+                                            <td>Ankara Merkez Şube</td>
+                                            <td>01.06.2025</td>
+                                            <td>10.06.2025</td>
+                                        </tr>
+                                        <tr>
+                                            <td>IZMIR_KORDON</td>
+                                            <td>İzmir Kordon Şube</td>
+                                            <td>02.06.2025</td>
+                                            <td>12.06.2025</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- GİRİŞ ÇIKIŞ TAKİP -->
+                        <div id="attendance" class="panel">
+                            <h2>Giriş Çıkış Takip</h2>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Tarih</th>
+                                            <th>Personel</th>
+                                            <th>Giriş Saati</th>
+                                            <th>Çıkış Saati</th>
+                                            <th>Toplam Süre</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>14.11.2025</td>
+                                            <td>Ayşe Yılmaz</td>
+                                            <td>08:55</td>
+                                            <td>17:45</td>
+                                            <td>8s 50dk</td>
+                                        </tr>
+                                        <tr>
+                                            <td>14.11.2025</td>
+                                            <td>Mehmet Demir</td>
+                                            <td>09:05</td>
+                                            <td>18:15</td>
+                                            <td>9s 10dk</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- MASRAFLAR -->
+                        <div id="expenses" class="panel">
+                            <h2>Masraflar</h2>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Tarih</th>
+                                            <th>Operasyon</th>
+                                            <th>Personel</th>
+                                            <th>Tip</th>
+                                            <th>Tutar (₺)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>14.11.2025</td>
+                                            <td>Ankara Merkez</td>
+                                            <td>Elif Acar</td>
+                                            <td>Yol</td>
+                                            <td>320</td>
+                                        </tr>
+                                        <tr>
+                                            <td>14.11.2025</td>
+                                            <td>İzmir Kordon</td>
+                                            <td>Yunus Doğan</td>
+                                            <td>Yemek</td>
+                                            <td>180</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- MESAJLAR -->
+                        <div id="messages" class="panel">
+                            <h2>Mesajlar</h2>
+                            <div class="detail-card">
+                                <ul id="detailTasks">
+                                    <li>[Yeni] Bugünkü performans raporu onay için hazır.</li>
+                                    <li>[Bilgi] Yarın 10:00'da sistem bakımı yapılacaktır.</li>
+                                    <li>[Uyarı] Bazı personellerin anket hedefleri geride.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- PERSONEL LİSTESİ -->
+                        <div id="employee-list" class="panel">
+                            <h2>Personel Listesi</h2>
+
+                            <div class="list-controls">
+                                <div class="filter-group">
+                                    <label for="departmentFilter">Departman Filtresi:</label>
+                                    <select id="departmentFilter">
+                                        <option value="all">Tümü</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Ad Soyad</th>
+                                            <th>Departman</th>
+                                            <th>Ünvan</th>
+                                            <th>Bugünkü Kazanç (₺)</th>
+                                            <th>Toplam Görüşme (dk)</th>
+                                            <th>Yönlendirilen Anket</th>
+                                            <th>Tamamlanan Anket</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="employeeTableBody">
+                                        <!-- JS dolduruyor -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- YENİ PERSONEL EKLEME FORMU -->
+                            <form id="addEmployeeForm" class="form">
+                                <h3>Yeni Personel Ekle</h3>
+
+                                <div class="form-section-title">Özlük Bilgileri</div>
+                                <div class="form-grid">
+                                    <div class="form-field">
+                                        <label for="empName">Ad Soyad</label>
+                                        <input type="text" id="empName" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="empHomeTown">Nereli</label>
+                                        <input type="text" id="empHomeTown" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="empBirthDate">Doğum Tarihi</label>
+                                        <input type="date" id="empBirthDate" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="empPhone">Telefon</label>
+                                        <input type="tel" id="empPhone" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="empEmergencyName">Yakının Ad Soyad</label>
+                                        <input type="text" id="empEmergencyName" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="empEmergencyPhone">Yakının Telefonu</label>
+                                        <input type="tel" id="empEmergencyPhone" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-section-title">Görev</div>
+                                <div class="form-grid">
+                                    <div class="form-field">
+                                        <label for="empDepartment">Departman</label>
+                                        <input type="text" id="empDepartment" required>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="empTitle">Ünvan</label>
+                                        <input type="text" id="empTitle" required>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-primary">Personeli Ekle</button>
+                            </form>
+                        </div>
+
+                        <!-- PERSONEL DETAYI -->
+                        <div id="employee-detail" class="panel">
+                            <h2>Seçili Personel Detayı & Kişi Kartı</h2>
+
+                            <!-- GERİ DÖN BUTONU -->
+                            <button type="button" class="btn-primary back-btn" id="backToEmployeeList">
+                                ⬅ Personel Listesine Dön
+                            </button>
+
+                            <div id="noSelectionMessage" class="muted">
+                                Henüz bir personel seçmedin. Lütfen personel listesinden bir satıra tıkla.
+                            </div>
+
+                            <div id="employeeDetailContainer" class="detail-layout hidden">
+                                <div class="detail-card">
+                                    <div class="detail-header">
+                                        <div>
+                                            <h3 id="detailName">Ad Soyad</h3>
+                                            <span id="detailTitle" class="badge">Ünvan</span>
+                                        </div>
+                                        <span id="detailDepartmentTag" class="tag"></span>
+                                    </div>
+                                    <div class="detail-grid">
+                                        <div>
+                                            <strong>Departman:</strong>
+                                            <span id="detailDepartment"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Çalışma Saatleri (Bugün):</strong>
+                                            <span id="detailWorkHours"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Bugünkü Kazanç (₺):</strong>
+                                            <span id="detailRevenue"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Toplam Müşteri Görüşme Süresi (dk):</strong>
+                                            <span id="detailCallMinutes"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Yönlendirilen Anket:</strong>
+                                            <span id="detailSurveySent"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Tamamlanan Anket:</strong>
+                                            <span id="detailSurveyCompleted"></span>
+                                        </div>
+                                    </div>
+
+                                    <h4>Bugünkü İş Özeti</h4>
+                                    <ul id="detailTasks"></ul>
+                                </div>
+
+                                <div class="detail-card">
+                                    <h3>Kişi Kartı (Özlük Bilgileri)</h3>
+                                    <div class="detail-grid">
+                                        <div>
+                                            <strong>Ad Soyad:</strong>
+                                            <span id="cardName"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Nereli:</strong>
+                                            <span id="cardHomeTown"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Doğum Tarihi:</strong>
+                                            <span id="cardBirthDate"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Telefon:</strong>
+                                            <span id="cardPhone"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Yakını (Ad Soyad):</strong>
+                                            <span id="cardEmergencyName"></span>
+                                        </div>
+                                        <div>
+                                            <strong>Yakının Telefonu:</strong>
+                                            <span id="cardEmergencyPhone"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RAPORLAR -->
+                        <div id="reports" class="panel">
+                            <h2>Performans Raporu</h2>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Ad Soyad</th>
+                                            <th>Görüşme Başına Ortalama Süre (dk)</th>
+                                            <th>Müşteri Başına Ortalama Kazanç (₺)</th>
+                                            <th>Anket Tamamlama Oranı (%)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="reportTableBody">
+                                        <!-- JS dolduruyor -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- SAĞDA ÇEVRİMİÇİ KULLANICILAR -->
+                    <aside class="online-panel">
+                        <div class="online-header">
+                            <span>Çevrimiçi Kullanıcılar</span>
+                        </div>
+                        <div class="online-search">
+                            <input type="text" placeholder="Arama">
+                        </div>
+                        <div class="online-list">
+                            <div class="online-item">
+                                <div class="online-avatar avatar-1"></div>
+                                <div class="online-info">
+                                    <div class="online-name">AYŞEGÜL DENİZ</div>
+                                    <div class="online-role">Personel</div>
+                                </div>
+                            </div>
+                            <div class="online-item">
+                                <div class="online-avatar avatar-2"></div>
+                                <div class="online-info">
+                                    <div class="online-name">BURCU ÇAKAR</div>
+                                    <div class="online-role">Saha Görevlisi</div>
+                                </div>
+                            </div>
+                            <div class="online-item">
+                                <div class="online-avatar avatar-3"></div>
+                                <div class="online-info">
+                                    <div class="online-name">Elif Çikkan</div>
+                                    <div class="online-role">Yönetici</div>
+                                </div>
+                            </div>
+                            <div class="online-item">
+                                <div class="online-avatar avatar-4"></div>
+                                <div class="online-info">
+                                    <div class="online-name">GONCA KELEŞ</div>
+                                    <div class="online-role">Performans T.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT DOSYAN -->
+    <script src="script.js"></script>
+
+    <!-- LOGIN KONTROLÜ -->
+    <script>
+        const CORRECT_USERNAME = "elif";
+        const CORRECT_PASSWORD = "1234";
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const loginForm = document.getElementById("loginForm");
+            const loginScreen = document.getElementById("loginScreen");
+            const appWrapper = document.getElementById("appWrapper");
+            const loginError = document.getElementById("loginError");
+
+            loginForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const u = document.getElementById("username").value.trim();
+                const p = document.getElementById("password").value.trim();
+
+                if (u === CORRECT_USERNAME && p === CORRECT_PASSWORD) {
+                    loginError.style.display = "none";
+                    loginScreen.style.display = "none";
+                    appWrapper.classList.remove("hidden");
+                } else {
+                    loginError.style.display = "block";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
