@@ -318,10 +318,8 @@ document.addEventListener("DOMContentLoaded", () => {
     renderReports();
     initDepartmentFilter();
     initAddEmployeeForm();
-    initOnlineSearch(); 
-    initBackButton(); 
-
-
+    initOnlineSearch();
+    initBackButton();
 });
 
 // MENÜ
@@ -345,8 +343,9 @@ function initNavigation() {
 // DEPARTMAN FİLTRESİ SEÇENEKLERİ
 function populateDepartmentFilter() {
     const select = document.getElementById("departmentFilter");
-    const currentValue = select.value || "all";
+    if (!select) return;
 
+    const currentValue = select.value || "all";
     select.innerHTML = '<option value="all">Tümü</option>';
 
     const depts = [...new Set(employees.map(e => e.department))].sort();
@@ -363,7 +362,9 @@ function populateDepartmentFilter() {
 // PERSONEL TABLOSU
 function renderEmployeeTable() {
     const tbody = document.getElementById("employeeTableBody");
-    const deptFilter = document.getElementById("departmentFilter").value;
+    const deptFilter = document.getElementById("departmentFilter")?.value || "all";
+    if (!tbody) return;
+
     tbody.innerHTML = "";
 
     const filtered = employees.filter(emp => {
@@ -394,7 +395,7 @@ function renderEmployeeTable() {
     });
 }
 
-// PERSONEL DETAY + KİŞİ KARTI
+// PERSONEL DETAY + KİŞİ KARTI (TEK VERSİYON)
 function selectEmployee(id) {
     selectedEmployeeId = id;
 
@@ -405,9 +406,11 @@ function selectEmployee(id) {
     const emp = employees.find(e => e.id === id);
     if (!emp) return;
 
-    document.getElementById("noSelectionMessage").style.display = "none";
+    const noSel = document.getElementById("noSelectionMessage");
+    if (noSel) noSel.style.display = "none";
+
     const container = document.getElementById("employeeDetailContainer");
-    container.classList.remove("hidden");
+    if (container) container.classList.remove("hidden");
 
     // performans
     document.getElementById("detailName").textContent = emp.name;
@@ -420,7 +423,9 @@ function selectEmployee(id) {
     document.getElementById("detailSurveySent").textContent = (emp.surveySent || 0) + " adet";
     document.getElementById("detailSurveyCompleted").textContent = (emp.surveyCompleted || 0) + " adet";
 
-    const ul = document.getElementById("detailTasks");
+    // görev listesi – sadece detay panelindeki UL
+    const detailContainer = document.getElementById("employeeDetailContainer");
+    const ul = detailContainer.querySelector("ul");
     ul.innerHTML = "";
     (emp.tasks && emp.tasks.length ? emp.tasks : ["Bu personel için görev bilgisi girilmedi."])
         .forEach(t => {
@@ -437,7 +442,16 @@ function selectEmployee(id) {
     document.getElementById("cardEmergencyName").textContent = emp.emergencyContactName || "-";
     document.getElementById("cardEmergencyPhone").textContent = emp.emergencyContactPhone || "-";
 
-   
+    // sol menü highlight: Personel Listesi
+    const listBtn = document.querySelector('.nav-btn[data-target="employee-list"]');
+    if (listBtn) {
+        document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+        listBtn.classList.add("active");
+    }
+
+    // içerikte sadece detay paneli
+    document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
+    document.getElementById("employee-detail").classList.add("active");
 }
 
 // TARİH FORMATLAMA
@@ -471,6 +485,7 @@ function renderSummaryCards() {
 // RAPOR TABLOSU
 function renderReports() {
     const tbody = document.getElementById("reportTableBody");
+    if (!tbody) return;
     tbody.innerHTML = "";
 
     employees.forEach(emp => {
@@ -497,9 +512,10 @@ function renderReports() {
     });
 }
 
-// DEPARTMAN FİLTRESİ DEĞİŞİNCE
+// DEPARTMAN FİLTRESİ
 function initDepartmentFilter() {
     const select = document.getElementById("departmentFilter");
+    if (!select) return;
     select.addEventListener("change", () => {
         renderEmployeeTable();
     });
@@ -508,6 +524,8 @@ function initDepartmentFilter() {
 // YENİ PERSONEL EKLEME
 function initAddEmployeeForm() {
     const form = document.getElementById("addEmployeeForm");
+    if (!form) return;
+
     form.addEventListener("submit", (e) => {
         e.preventDefault();
 
@@ -517,16 +535,16 @@ function initAddEmployeeForm() {
         const phone = document.getElementById("empPhone").value.trim();
         const emergencyName = document.getElementById("empEmergencyName").value.trim();
         const emergencyPhone = document.getElementById("empEmergencyPhone").value.trim();
-
         const department = document.getElementById("empDepartment").value.trim();
         const title = document.getElementById("empTitle").value.trim();
 
-        const workHours = parseFloat(document.getElementById("empWorkHours").value) || 0;
-        const revenue = parseFloat(document.getElementById("empRevenue").value) || 0;
-        const callMinutes = parseInt(document.getElementById("empCallMinutes").value) || 0;
-        const callsCount = parseInt(document.getElementById("empCallsCount").value) || 0;
-        const surveySent = parseInt(document.getElementById("empSurveySent").value) || 0;
-        const surveyCompleted = parseInt(document.getElementById("empSurveyCompleted").value) || 0;
+        // Şimdilik performans alanlarını 0 kabul edelim
+        const workHours = 0;
+        const revenue = 0;
+        const callMinutes = 0;
+        const callsCount = 0;
+        const surveySent = 0;
+        const surveyCompleted = 0;
 
         if (!name || !homeTown || !birthDate || !phone || !emergencyName || !emergencyPhone || !department || !title) {
             alert("Lütfen tüm zorunlu alanları doldur.");
@@ -571,7 +589,6 @@ function initAddEmployeeForm() {
 function initOnlineSearch() {
     const searchInput = document.querySelector(".online-search input");
     const items = document.querySelectorAll(".online-item");
-
     if (!searchInput) return;
 
     searchInput.addEventListener("input", () => {
@@ -590,79 +607,17 @@ function initOnlineSearch() {
     });
 }
 
-function selectEmployee(id) {
-    selectedEmployeeId = id;
-
-    // tablodaki seçili satırı işaretle
-    document.querySelectorAll("#employeeTableBody tr").forEach(tr => {
-        tr.classList.toggle("selected", Number(tr.dataset.id) === id);
-    });
-
-    const emp = employees.find(e => e.id === id);
-    if (!emp) return;
-
-    document.getElementById("noSelectionMessage").style.display = "none";
-    const container = document.getElementById("employeeDetailContainer");
-    container.classList.remove("hidden");
-
-    // performans
-    document.getElementById("detailName").textContent = emp.name;
-    document.getElementById("detailTitle").textContent = emp.title;
-    document.getElementById("detailDepartment").textContent = emp.department;
-    document.getElementById("detailDepartmentTag").textContent = emp.department;
-    document.getElementById("detailWorkHours").textContent = (emp.todayWorkHours || 0) + " saat";
-    document.getElementById("detailRevenue").textContent = (emp.todayRevenue || 0).toLocaleString("tr-TR") + " ₺";
-    document.getElementById("detailCallMinutes").textContent = (emp.callMinutes || 0) + " dk";
-    document.getElementById("detailSurveySent").textContent = (emp.surveySent || 0) + " adet";
-    document.getElementById("detailSurveyCompleted").textContent = (emp.surveyCompleted || 0) + " adet";
-
-    // görev listesi – sadece personel detay kartındaki UL'yi hedefliyoruz
-    const detailContainer = document.getElementById("employeeDetailContainer");
-    const ul = detailContainer.querySelector("ul");
-    ul.innerHTML = "";
-    (emp.tasks && emp.tasks.length ? emp.tasks : ["Bu personel için görev bilgisi girilmedi."])
-        .forEach(t => {
-            const li = document.createElement("li");
-            li.textContent = t;
-            ul.appendChild(li);
-        });
-
-    // kişi kartı
-    document.getElementById("cardName").textContent = emp.name;
-    document.getElementById("cardHomeTown").textContent = emp.homeTown || "-";
-    document.getElementById("cardBirthDate").textContent = emp.birthDate ? formatDate(emp.birthDate) : "-";
-    document.getElementById("cardPhone").textContent = emp.phone || "-";
-    document.getElementById("cardEmergencyName").textContent = emp.emergencyContactName || "-";
-    document.getElementById("cardEmergencyPhone").textContent = emp.emergencyContactPhone || "-";
-
-    // sekme değiştir: sol menüde "Personel Listesi" seçili kalsın
-    const listBtn = document.querySelector('.nav-btn[data-target="employee-list"]');
-    if (listBtn) {
-        document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
-        listBtn.classList.add("active");
-    }
-
-    // içerikte sadece detay panelini göster
-    document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
-    document.getElementById("employee-detail").classList.add("active");
-}
-
-// PERSONEL DETAYINDAN PERSONEL LİSTESİNE GERİ DÖNÜŞ
+// PERSONEL DETAYINDAN LİSTEYE GERİ DÖNÜŞ
 function initBackButton() {
     const backBtn = document.getElementById("backToEmployeeList");
     if (!backBtn) return;
 
     backBtn.addEventListener("click", () => {
-        // Tüm panelleri pasif yap
         document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
 
-        // Personel Listesi panelini aktif yap
         const listPanel = document.getElementById("employee-list");
-        if (listPanel) {
-            listPanel.classList.add("active");
-        }
+        if (listPanel) listPanel.classList.add("active");
 
-        // Sol menüde "Personel Listesi" butonunu aktif göster
         const listBtn = document.querySelector('.nav-btn[data-target="employee-list"]');
         if (listBtn) {
             document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
@@ -670,3 +625,52 @@ function initBackButton() {
         }
     });
 }
+
+// -------------- ÇEVRİMİÇİ MESAJ PANELİ -----------------
+document.addEventListener("DOMContentLoaded", function () {
+    const messageOverlay = document.getElementById("messageOverlay");
+    const messageUserNameEl = document.getElementById("messageUserName");
+    const messageBodyEl = document.getElementById("messageBody");
+    const closeMessageOverlay = document.getElementById("closeMessageOverlay");
+    const backToPanelBtn = document.getElementById("backToPanelBtn");
+
+    const demoMessages = {
+        aysegul: "Merhaba Elif Hanım, bugünkü sahadan dönen anket sonuçlarını sisteme işledim. Toplam 42 anket tamamlandı.",
+        burcu: "Bugün sahada müşteri geri bildirimlerinde özellikle kredi kartı aidatı konusu çok konuşuldu.",
+        elif: "Kendi hesabınıza düşen yönetici uyarısı: Yarın saat 10:00'da haftalık performans toplantısı var.",
+        gonca: "Performans raporlarını inceledim, anket tamamlama oranlarımızda %8’lik bir artış var.",
+        yunus: "Çağrı merkezinde bugün yoğunluk yaşandı, bazı müşterilerin dönüş talebi beklemede.",
+        elifacar: "Ankara Merkez şubesi için saha ziyaret planını güncelledim, akşam size mail atacağım.",
+        mert: "Operasyon tarafında birkaç süreç iyileştirmesi önerim var, müsait olduğunuzda paylaşmak isterim.",
+        zeynep: "Veri analizinde müşteri memnuniyet skorlarında önemli bir segment farkı buldum."
+    };
+
+    const msgButtons = document.querySelectorAll(".online-msg-btn");
+
+    msgButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+            const parentItem = btn.closest(".online-item");
+            const userId = parentItem.getAttribute("data-user-id");
+            const userName = parentItem.querySelector(".online-name")?.textContent.trim() || "Kullanıcı";
+
+            messageUserNameEl.textContent = userName;
+            messageBodyEl.textContent = demoMessages[userId] || "Bu kullanıcı için örnek mesaj içeriği tanımlanmadı.";
+
+            messageOverlay.classList.remove("hidden");
+        });
+    });
+
+    if (closeMessageOverlay) {
+        closeMessageOverlay.addEventListener("click", function () {
+            messageOverlay.classList.add("hidden");
+        });
+    }
+
+    if (backToPanelBtn) {
+        backToPanelBtn.addEventListener("click", function () {
+            messageOverlay.classList.add("hidden");
+            const profileBtn = document.querySelector('.nav-btn[data-target="profile"]');
+            if (profileBtn) profileBtn.click();
+        });
+    }
+});

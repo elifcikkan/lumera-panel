@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <title>Lumera Bankası - Personel Yönetim Paneli</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-     <!-- LOGIN EKRANI -->
+    <!-- LOGIN EKRANI -->
     <div id="loginScreen" class="login-wrapper">
         <div class="login-card">
             <h2>Lumera Bankası Giriş</h2>
-            <p>Personel yönetim paneline erişmek için kullanıcı adı ve şifre giriniz.</p>
+            <p>Kullanıcı Adı ve Şifre Giriniz.</p>
 
             <form id="loginForm">
                 <div class="login-field">
@@ -123,7 +125,8 @@
                         <div id="dashboard" class="panel">
                             <h2>Anasayfa</h2>
                             <p class="muted">
-                                Bu ekran, şube yöneticisinin gün içinde sık kullandığı özet bilgileri görmek için hazırlanmış genel panodur.
+                                Bu ekran, şube yöneticisinin gün içinde sık kullandığı özet bilgileri görmek için
+                                hazırlanmış genel panodur.
                                 Üstteki kartlardan toplam personel, toplam kazanç ve anket oranları takip edilebilir.
                             </p>
                         </div>
@@ -132,7 +135,6 @@
                         <div id="profile" class="panel active">
                             <h2>Profil</h2>
 
-                            <!-- Özet kartları burada gösteriyorsun -->
                             <div class="summary-cards">
                                 <div class="card">
                                     <h3>Toplam Personel</h3>
@@ -355,13 +357,133 @@
                         <div id="messages" class="panel">
                             <h2>Mesajlar</h2>
                             <div class="detail-card">
-                                <ul id="detailTasks">
-                                    <li>[Yeni] Bugünkü performans raporu onay için hazır.</li>
-                                    <li>[Bilgi] Yarın 10:00'da sistem bakımı yapılacaktır.</li>
-                                    <li>[Uyarı] Bazı personellerin anket hedefleri geride.</li>
-                                </ul>
+                                <p class="muted small">
+                                </p>
+
+                                <div class="messages-list">
+                                    <!-- AYŞEGÜL -->
+                                    <div class="online-item messages-item" data-user-id="aysegul">
+                                        <div class="online-avatar avatar-1"></div>
+                                        <div class="online-info">
+                                            <div class="online-name">AYŞEGÜL DENİZ</div>
+                                            <div class="online-role">Personel</div>
+                                            <div class="message-preview">
+                                                Bugünkü sahadan dönen anket sonuçlarını sisteme işledim...
+                                            </div>
+                                        </div>
+                                        <button class="online-msg-btn">
+                                            ✉️ <span class="msg-badge">2</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- BURCU -->
+                                    <div class="online-item messages-item" data-user-id="burcu">
+                                        <div class="online-avatar avatar-2"></div>
+                                        <div class="online-info">
+                                            <div class="online-name">BURCU ÇAKAR</div>
+                                            <div class="online-role">Saha Görevlisi</div>
+                                            <div class="message-preview">
+                                                Özellikle kredi kartı aidatı konusu çok soruldu...
+                                            </div>
+                                        </div>
+                                        <button class="online-msg-btn">
+                                            ✉️ <span class="msg-badge">1</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- ELİF (sen 😊) -->
+                                    <div class="online-item messages-item" data-user-id="elif">
+                                        <div class="online-avatar avatar-3"></div>
+                                        <div class="online-info">
+                                            <div class="online-name">ELİF ÇİKKAN</div>
+                                            <div class="online-role">Yönetici</div>
+                                            <div class="message-preview">
+                                                Yarın 10:00'da haftalık performans toplantınız var...
+                                            </div>
+                                        </div>
+                                        <button class="online-msg-btn">
+                                            ✉️ <span class="msg-badge">3</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- GONCA -->
+                                    <div class="online-item messages-item" data-user-id="gonca">
+                                        <div class="online-avatar avatar-4"></div>
+                                        <div class="online-info">
+                                            <div class="online-name">GONCA KELEŞ</div>
+                                            <div class="online-role">Performans T.</div>
+                                            <div class="message-preview">
+                                                Anket tamamlama oranında %8’lik artış tespit ettim...
+                                            </div>
+                                        </div>
+                                        <button class="online-msg-btn">
+                                            ✉️ <span class="msg-badge">1</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- YUNUS -->
+                                    <div class="online-item messages-item" data-user-id="yunus">
+                                        <div class="online-avatar avatar-5"></div>
+                                        <div class="online-info">
+                                            <div class="online-name">YUNUS DOĞAN</div>
+                                            <div class="online-role">Çağrı Merkezi</div>
+                                            <div class="message-preview">
+                                                Çağrı merkezinde bugün yoğunluk yaşandı, bazı dönüşler beklemede...
+                                            </div>
+                                        </div>
+                                        <button class="online-msg-btn">
+                                            ✉️ <span class="msg-badge">2</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- ELİF ACAR -->
+                                    <div class="online-item messages-item" data-user-id="elifacar">
+                                        <div class="online-avatar avatar-6"></div>
+                                        <div class="online-info">
+                                            <div class="online-name">ELİF ACAR</div>
+                                            <div class="online-role">Saha Görevlisi</div>
+                                            <div class="message-preview">
+                                                Ankara Merkez şube saha planını güncelledim...
+                                            </div>
+                                        </div>
+                                        <button class="online-msg-btn">
+                                            ✉️ <span class="msg-badge">1</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- MERT -->
+                                    <div class="online-item messages-item" data-user-id="mert">
+                                        <div class="online-avatar avatar-7"></div>
+                                        <div class="online-info">
+                                            <div class="online-name">MERT AKSOY</div>
+                                            <div class="online-role">Operasyon Uzmanı</div>
+                                            <div class="message-preview">
+                                                Operasyon süreçlerinde bazı iyileştirme önerilerim var...
+                                            </div>
+                                        </div>
+                                        <button class="online-msg-btn">
+                                            ✉️ <span class="msg-badge">4</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- ZEYNEP -->
+                                    <div class="online-item messages-item" data-user-id="zeynep">
+                                        <div class="online-avatar avatar-8"></div>
+                                        <div class="online-info">
+                                            <div class="online-name">ZEYNEP KARA</div>
+                                            <div class="online-role">Veri Analisti</div>
+                                            <div class="message-preview">
+                                                Müşteri memnuniyet skorlarında önemli bir segment farkı buldum...
+                                            </div>
+                                        </div>
+                                        <button class="online-msg-btn">
+                                            ✉️ <span class="msg-badge">1</span>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+
 
                         <!-- PERSONEL LİSTESİ -->
                         <div id="employee-list" class="panel">
@@ -554,45 +676,125 @@
                     <!-- SAĞDA ÇEVRİMİÇİ KULLANICILAR -->
                     <aside class="online-panel">
                         <div class="online-header">
-                            <span>Çevrimiçi Kullanıcılar</span>
+                            Çevrimiçi Kullanıcılar
                         </div>
                         <div class="online-search">
-                            <input type="text" placeholder="Arama">
+                            <input type="text" id="onlineSearch" placeholder="İsim ile ara...">
                         </div>
                         <div class="online-list">
-                            <div class="online-item">
+                            <div class="online-item" data-user-id="aysegul">
                                 <div class="online-avatar avatar-1"></div>
                                 <div class="online-info">
                                     <div class="online-name">AYŞEGÜL DENİZ</div>
                                     <div class="online-role">Personel</div>
                                 </div>
+                                <button class="online-msg-btn">
+                                    ✉️ <span class="msg-badge">2</span>
+                                </button>
                             </div>
-                            <div class="online-item">
+
+                            <div class="online-item" data-user-id="burcu">
                                 <div class="online-avatar avatar-2"></div>
                                 <div class="online-info">
                                     <div class="online-name">BURCU ÇAKAR</div>
                                     <div class="online-role">Saha Görevlisi</div>
                                 </div>
+                                <button class="online-msg-btn">
+                                    ✉️ <span class="msg-badge">1</span>
+                                </button>
                             </div>
-                            <div class="online-item">
+
+                            <div class="online-item" data-user-id="elif">
                                 <div class="online-avatar avatar-3"></div>
                                 <div class="online-info">
-                                    <div class="online-name">Elif Çikkan</div>
+                                    <div class="online-name">ELİF ÇİKKAN</div>
                                     <div class="online-role">Yönetici</div>
                                 </div>
+                                <button class="online-msg-btn">
+                                    ✉️ <span class="msg-badge">3</span>
+                                </button>
                             </div>
-                            <div class="online-item">
+
+                            <div class="online-item" data-user-id="gonca">
                                 <div class="online-avatar avatar-4"></div>
                                 <div class="online-info">
                                     <div class="online-name">GONCA KELEŞ</div>
                                     <div class="online-role">Performans T.</div>
                                 </div>
+                                <button class="online-msg-btn">
+                                    ✉️ <span class="msg-badge">1</span>
+                                </button>
+                            </div>
+
+                            <div class="online-item" data-user-id="yunus">
+                                <div class="online-avatar avatar-5"></div>
+                                <div class="online-info">
+                                    <div class="online-name">YUNUS DOĞAN</div>
+                                    <div class="online-role">Çağrı Merkezi</div>
+                                </div>
+                                <button class="online-msg-btn">
+                                    ✉️ <span class="msg-badge">2</span>
+                                </button>
+                            </div>
+
+                            <div class="online-item" data-user-id="elifacar">
+                                <div class="online-avatar avatar-6"></div>
+                                <div class="online-info">
+                                    <div class="online-name">ELİF ACAR</div>
+                                    <div class="online-role">Saha Görevlisi</div>
+                                </div>
+                                <button class="online-msg-btn">
+                                    ✉️ <span class="msg-badge">1</span>
+                                </button>
+                            </div>
+
+                            <div class="online-item" data-user-id="mert">
+                                <div class="online-avatar avatar-7"></div>
+                                <div class="online-info">
+                                    <div class="online-name">MERT AKSOY</div>
+                                    <div class="online-role">Operasyon Uzmanı</div>
+                                </div>
+                                <button class="online-msg-btn">
+                                    ✉️ <span class="msg-badge">4</span>
+                                </button>
+                            </div>
+
+                            <div class="online-item" data-user-id="zeynep">
+                                <div class="online-avatar avatar-8"></div>
+                                <div class="online-info">
+                                    <div class="online-name">ZEYNEP KARA</div>
+                                    <div class="online-role">Veri Analisti</div>
+                                </div>
+                                <button class="online-msg-btn">
+                                    ✉️ <span class="msg-badge">1</span>
+                                </button>
                             </div>
                         </div>
                     </aside>
                 </div>
             </section>
         </main>
+
+        <!-- MESAJ DETAY PANELİ (MODAL) -->
+        <div id="messageOverlay" class="message-overlay hidden">
+            <div class="message-box">
+                <div class="message-header">
+                    <div>
+                        <div class="message-title" id="messageUserName">Kullanıcı Adı</div>
+                        <div class="message-meta" id="messageMeta">Bugün • 14:32 • Lumera İçi Mesaj</div>
+                    </div>
+                    <button class="btn-close-modal" id="closeMessageOverlay">✕</button>
+                </div>
+                <div class="message-body" id="messageBody">
+                    Mesaj içeriği buraya gelecek.
+                </div>
+                <div class="message-actions">
+                    <button class="btn-ghost" id="backToPanelBtn">Panele Dön</button>
+                    <button class="btn-primary">Yanıtla (Demo)</button>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <!-- JAVASCRIPT DOSYAN -->
@@ -626,4 +828,5 @@
         });
     </script>
 </body>
+
 </html>
